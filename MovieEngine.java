@@ -111,7 +111,9 @@ public class MovieEngine {
 
 		if (matched == 0) {
 			IO.println("\nSorry we couldn't find any movies for you. Please try again!");
-		} else if (matched > 0) {
+		} else if (matched == 1) {
+			IO.println("Showing " + matched + " movie.");
+		} else if (matched > 1) {
 			IO.println("Showing " + matched + " movies.");
 		}
 

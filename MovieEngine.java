@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class MovieEngine {
 	
-
+//ERROR NEED TO FIX NOW: Says no movies if not ALL three match so try for some movies. 
 	private static int askLength() {
 		while(true) {
 			String text  = IO.readln("Enter max movie length in minutes: ");

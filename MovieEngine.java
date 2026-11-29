@@ -101,7 +101,7 @@ public class MovieEngine {
 		int matched = matchingMovies(length, genre, language, 3);
 
 		if (matched == 0) {
-			matched = matchingMovies(length, genre, language, 3);
+			matched = matchingMovies(length, genre, language, 2);
 		}
 
 		if (matched == 0) {

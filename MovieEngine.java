@@ -7,7 +7,7 @@ public class MovieEngine {
 //ERROR NEED TO FIX NOW: Says no movies if not ALL three match so try for some movies. 
 	private static int askLength() {
 		while(true) {
-			String text  = IO.readln("Enter max movie length in minutes: ");
+			String text  = IO.readln("Enter max movie length in minutes (81min to 187min) : ");
 			try {
 				int minutes = Integer.parseInt(text);
 				if (minutes > 0) {
@@ -73,8 +73,15 @@ public class MovieEngine {
 	public static void main (String[] args) {
     	IO.println("Welcome to the Random Movie Generator");
 		int length = askLength();
-		String genre = askText("Enter your prefered genre from: Horror |  Animation | Drama | Thriller | Sci-fi | Comedy | Action | Romance | Fantasy");
-		String language = askText("Enter your preferred language from: English | Korean | Japanese | French | Spanish | Hindi | Italian | Telugu");
+		String genre = askText("Enter your preferred genre from:\n"
+		+ "Horror | Animation | Drama\n"
+		+ "Thriller | Sci-Fi | Comedy\n"
+		+ "Action | Romance | Fantasy\n"
+		+ "Your choice: ");
+		String language = askText("Enter your preferred language from:\n" 
+		+ "English | Korean | Japanese | French\n" 
+		+ "Spanish | Hindi | Italian | Telugu\n"
+		+ "Your choice: ");
 
 		int matched = matchingMovies(length, genre, language);
 
@@ -85,5 +92,3 @@ public class MovieEngine {
 	}
 	
 }
-
-

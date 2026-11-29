@@ -4,23 +4,15 @@ import java.util.Scanner;
 
 public class MovieEngine {
 	
-	// scanner best for looking through movie.txt. 
-
-	
-	//public static void main (String[] args) {
-	//	Scanner console = new Scanner(System.in);
-		//code for later
-	//}
-
-	//First make an AskLength Method
 
 	private static int askLength() {
 		while(true) {
-			String text  = IO.readln("Enter max movie length in minutes: ");
+			String text  = IO.readln("Enter max movie length in minutes (81min to 187min) : ");
 			try {
 				int minutes = Integer.parseInt(text);
 				if (minutes > 0) {
 					return minutes;
+				}
 			} catch (NumberFormatException e) {
 					
 			}
@@ -35,24 +27,28 @@ public class MovieEngine {
 			if ( !response.isEmpty() ){
 				return response;
 			}
-			IO.println("Please Enter A Valid Response!")
+			IO.println("Please Enter A Valid Response!");
 		}
 	}
 
 	private static int matchingMovies (int length, String genre, String language) {
 		int matched = 0;
-			Scanner in = new Scanner(newFile("movie.txt");
+		try {
+			Scanner in = new Scanner(new File("movie.txt"));
 			while(in.hasNextLine()) {
 				String line = in.nextLine().trim();
 				if (line.isEmpty()) {
 					continue;
 				}
-				String attr = line.split(",");
+				String[] attr = line.split(",");
+				if (attr.length != 4) {
+					continue;
+				}
 
 				String title =  attr[0];
-				int movieLength = attr[1];
+				int movieLength = Integer.parseInt(attr[1]);
 				String movieLang = attr[2];
-				String movieGenre = attr[3]
+				String movieGenre = attr[3];
 
 				if (movieLength <= length && movieLang.equalsIgnoreCase(language) && movieGenre.equalsIgnoreCase(genre)){
 					if (matched == 0) {
@@ -64,7 +60,35 @@ public class MovieEngine {
 				}
 			}
 			in.close();
+		} catch (FileNotFoundException e) {
+		  	IO.println("Could not find movie.txt");
+			return -1;
+		}
 			return matched;
+	}
+
+
+	// Now finally we make the main method which will acutally call all the functions we just made
+
+	public static void main (String[] args) {
+    	IO.println("Welcome to the Random Movie Generator");
+		int length = askLength();
+		String genre = askText("Enter your preferred genre from:\n"
+		+ "Horror | Animation | Drama\n"
+		+ "Thriller | Sci-Fi | Comedy\n"
+		+ "Action | Romance | Fantasy\n"
+		+ "Your choice: ");
+		String language = askText("Enter your preferred language from:\n" 
+		+ "English | Korean | Japanese | French\n" 
+		+ "Spanish | Hindi | Italian | Telugu\n"
+		+ "Your choice: ");
+
+		int matched = matchingMovies(length, genre, language);
+
+		if (matched == 0) {
+			IO.println("Sorry nothing matched your exact preferences");
+		}
+		
 	}
 	
 }

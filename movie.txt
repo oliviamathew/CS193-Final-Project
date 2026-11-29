@@ -48,3 +48,56 @@ La La Land,128,English,Romance
 Pride and Prejudice,129,English,Romance
 Amelie,122,French,Romance
 Pans Labyrinth,118,Spanish,Fantasy
+The Princess Bride,98,English,Fantasy
+Seoul Station,92,Korean,Animation
+Burning,148,Korean,Drama
+Space Sweepers,136,Korean,Sci-Fi
+Extreme Job,111,Korean,Comedy
+The Man from Nowhere,119,Korean,Action
+A Moment to Remember,117,Korean,Romance
+Along with the Gods,139,Korean,Fantasy
+Ringu,96,Japanese,Horror
+Departures,130,Japanese,Drama
+Confessions,106,Japanese,Thriller
+Shin Godzilla,120,Japanese,Sci-Fi
+Tampopo,114,Japanese,Comedy
+Zatoichi,116,Japanese,Action
+Love Letter,117,Japanese,Romance
+Dreams,119,Japanese,Fantasy
+Raw,99,French,Horror
+Persepolis,96,French,Animation
+The Diving Bell and the Butterfly,112,French,Drama
+Tell No One,131,French,Thriller
+Alphaville,99,French,Sci-Fi
+The Intouchables,112,French,Comedy
+District B13,85,French,Action
+La Belle et la Bete,96,French,Fantasy
+The Orphanage,100,Spanish,Horror
+Chico and Rita,94,Spanish,Animation
+The Invisible Guest,106,Spanish,Thriller
+Timecrimes,92,Spanish,Sci-Fi
+Women on the Verge of a Nervous Breakdown,89,Spanish,Comedy
+El Mariachi,81,Spanish,Action
+Like Water for Chocolate,113,Spanish,Romance
+Tumbbad,104,Hindi,Horror
+Mahavatar Narsimha,140,Hindi,Animation
+Kahaani,122,Hindi,Thriller
+PK,153,Hindi,Sci-Fi
+War,154,Hindi,Action
+Jab We Met,138,Hindi,Romance
+Brahmastra,167,Hindi,Fantasy
+Suspiria,99,Italian,Horror
+Gatta Cenerentola,86,Italian,Animation
+Deep Red,127,Italian,Thriller
+Planet of the Vampires,88,Italian,Sci-Fi
+Il Sorpasso,105,Italian,Comedy
+They Call Me Jeeg,112,Italian,Action
+Malena,92,Italian,Romance
+Pinocchio,125,Italian,Fantasy
+Arundhati,160,Telugu,Horror
+Mahanati,177,Telugu,Drama
+Goodachari,149,Telugu,Thriller
+Kalki 2898 AD,181,Telugu,Sci-Fi
+Jathi Ratnalu,149,Telugu,Comedy
+Sita Ramam,163,Telugu,Romance
+Eega,134,Telugu,Fantasy

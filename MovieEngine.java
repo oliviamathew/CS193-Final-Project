@@ -31,7 +31,7 @@ public class MovieEngine {
 		}
 	}
 
-	private static int matchingMovies (int length, String genre, String language) {
+	private static int matchingMovies (int length, String genre, String language, int neededScore) {
 		int matched = 0;
 		try {
 			Scanner in = new Scanner(new File("movie.txt"));
@@ -50,12 +50,27 @@ public class MovieEngine {
 				String movieLang = attr[2];
 				String movieGenre = attr[3];
 
-				if (movieLength <= length && movieLang.equalsIgnoreCase(language) && movieGenre.equalsIgnoreCase(genre)){
+				int score = 0;
+				if (movieLength <= length) {
+					score++;
+				}
+				if (movieLang.equalsIgnoreCase(language)) {
+					score++;
+				}
+				if (movieGenre.equalsIgnoreCase(genre)) {
+					score++;
+				}
+				
+				if (score == neededScore) {
 					if (matched == 0) {
-						IO.println("Showing Generated Movies: ");
+						if (neededScore == 3) {
+							IO.println("Showing movies that match all 3 preferences: ");
+						} else {
+							IO.println("Sorry nothing matched all 3 of you preferences! Here are some that match 2/3 preferences ");
+						}
 					}
-					IO.println(title + ": " + (movieLength / 60) + "hrs " + 
-							   		(movieLength % 60) + "mins | " + movieLang + " | " + movieGenre);
+					IO.println(title + ": " + (movieLength / 60) + "hrs " +
+							(movieLength % 60) + "mins   |   " + movieLang + "   |   " + movieGenre);
 					matched++;
 				}
 			}
@@ -83,10 +98,14 @@ public class MovieEngine {
 		+ "Spanish | Hindi | Italian | Telugu\n"
 		+ "Your choice: ");
 
-		int matched = matchingMovies(length, genre, language);
+		int matched = matchingMovies(length, genre, language, 3);
 
 		if (matched == 0) {
-			IO.println("Sorry nothing matched your exact preferences");
+			matched = matchingMovies(length, genre, language, 3);
+		}
+
+		if (matched == 0) {
+			IO.println("Sorry we couldn't find any movies for you. Please try again!");
 		}
 		
 	}

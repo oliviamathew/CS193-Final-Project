@@ -64,12 +64,12 @@ public class MovieEngine {
 				if (score == neededScore) {
 					if (matched == 0) {
 						if (neededScore == 3) {
-							IO.println("Showing movies that match all 3 preferences: ");
+							IO.println("\nShowing movies that match all 3 preferences: ");
 						} else {
-							IO.println("Sorry nothing matched all 3 of you preferences! Here are some that match 2/3 preferences ");
+							IO.println("\nSorry nothing matched all 3 of you preferences! Here are some that match 2/3 preferences\n ");
 						}
 					}
-					IO.println(title + ": " + (movieLength / 60) + "hrs " +
+					IO.println(title + ":  " + (movieLength / 60) + "hrs " +
 							(movieLength % 60) + "mins   |   " + movieLang + "   |   " + movieGenre);
 					matched++;
 				}
@@ -86,17 +86,17 @@ public class MovieEngine {
 	// Now finally we make the main method which will acutally call all the functions we just made
 
 	public static void main (String[] args) {
-    	IO.println("Welcome to the Random Movie Generator");
+    	IO.println("Welcome to the Random Movie Generator!\n");
 		int length = askLength();
 		String genre = askText("Enter your preferred genre from:\n"
 		+ "Horror | Animation | Drama\n"
 		+ "Thriller | Sci-Fi | Comedy\n"
 		+ "Action | Romance | Fantasy\n"
-		+ "Your choice: ");
+		+ "\nYour choice: ");
 		String language = askText("Enter your preferred language from:\n" 
 		+ "English | Korean | Japanese | French\n" 
 		+ "Spanish | Hindi | Italian | Telugu\n"
-		+ "Your choice: ");
+		+ "\nYour choice: ");
 
 		int matched = matchingMovies(length, genre, language, 3);
 
@@ -105,7 +105,7 @@ public class MovieEngine {
 		}
 
 		if (matched == 0) {
-			IO.println("Sorry we couldn't find any movies for you. Please try again!");
+			IO.println("\nSorry we couldn't find any movies for you. Please try again!");
 		}
 		
 	}

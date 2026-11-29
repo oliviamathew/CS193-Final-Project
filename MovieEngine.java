@@ -4,10 +4,9 @@ import java.util.Scanner;
 
 public class MovieEngine {
 	
-//ERROR NEED TO FIX NOW: Says no movies if not ALL three match so try for some movies. 
 	private static int askLength() {
 		while(true) {
-			String text  = IO.readln("Enter max movie length in minutes (81min to 187min) : ");
+			String text  = IO.readln("Enter max movie length in minutes (81min to 187min): ");
 			try {
 				int minutes = Integer.parseInt(text);
 				if (minutes > 0) {
@@ -64,13 +63,13 @@ public class MovieEngine {
 				if (score == neededScore) {
 					if (matched == 0) {
 						if (neededScore == 3) {
-							IO.println("\nShowing movies that match all 3 preferences: ");
+							IO.println("\nShowing movies that match all 3 preferences:\n ");
 						} else {
 							IO.println("\nSorry nothing matched all 3 of you preferences! Here are some that match 2/3 preferences\n ");
 						}
 					}
 					IO.println(title + ":  " + (movieLength / 60) + "hrs " +
-							(movieLength % 60) + "mins   |   " + movieLang + "   |   " + movieGenre);
+							(movieLength % 60) + "mins   |   " + movieLang + "   |   " + movieGenre + "\n");
 					matched++;
 				}
 			}
@@ -86,26 +85,28 @@ public class MovieEngine {
 	// Now finally we make the main method which will acutally call all the functions we just made
 
 	public static void main (String[] args) {
-    	IO.println("Welcome to the Random Movie Generator!\n");
+    	IO.println("\nWelcome to the Random Movie Generator!\n");
 		int length = askLength();
-		String genre = askText("Enter your preferred genre from:\n"
+		String genre = askText("\nEnter your preferred genre from:\n"
 		+ "Horror | Animation | Drama\n"
 		+ "Thriller | Sci-Fi | Comedy\n"
 		+ "Action | Romance | Fantasy\n"
 		+ "\nYour choice: ");
-		String language = askText("Enter your preferred language from:\n" 
+		String language = askText("\nEnter your preferred language from:\n" 
 		+ "English | Korean | Japanese | French\n" 
 		+ "Spanish | Hindi | Italian | Telugu\n"
 		+ "\nYour choice: ");
 
 		int matched = matchingMovies(length, genre, language, 3);
-
+		
 		if (matched == 0) {
 			matched = matchingMovies(length, genre, language, 2);
 		}
-
+		
 		if (matched == 0) {
 			IO.println("\nSorry we couldn't find any movies for you. Please try again!");
+		} else if (matched > 0) {
+			IO.println("Showing " + matched + " movies.");
 		}
 		
 	}

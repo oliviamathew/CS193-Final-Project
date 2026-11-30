@@ -31,7 +31,17 @@ Follow these steps to get the Movie Recommender engine running on your computer 
 ```bash
 git clone (https://github.com/oliviamathew/CS193-Final-Project.git)
 cd CS193-Final-Project
+javac MovieEngine.java
 ```
+## Play
+```bash
+java MovieEngine
+```
+Answer the three questions; please check spelling! 
+And wait for the movies to be generated for you!
+
+If we don't have a movie that matches all three of your preferences, we will give you movies that match at least two!
+Run it from inside the project folder, because it reads movie.txt from there. It works fully offline.
 
 ## Usage
 

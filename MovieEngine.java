@@ -92,31 +92,41 @@ public class MovieEngine {
 
 	public static void main (String[] args) {
 		IO.println("\nWelcome to the Random Movie Generator!\n");
-		int length = askLength();
-		String genre = askText("\nEnter your preferred genre from:\n"
-		+ "Horror | Animation | Drama\n"
-		+ "Thriller | Sci-Fi | Comedy\n"
-		+ "Action | Romance | Fantasy\n"
-		+ "\nYour choice: ");
-		String language = askText("\nEnter your preferred language from:\n"
-		+ "English | Korean | Japanese | French\n"
-		+ "Spanish | Hindi | Italian | Telugu\n"
-		+ "\nYour choice: ");
-
-		int matched = matchingMovies(length, genre, language, 3);
-
-		if (matched == 0) {
-			matched = matchingMovies(length, genre, language, 2);
+		boolean playAgain = true;
+		while (playAgain) {
+			int length = askLength();
+	
+			String genre = askText("\nEnter your preferred genre from:\n"
+			+ "Horror | Animation | Drama\n"
+			+ "Thriller | Sci-Fi | Comedy\n"
+			+ "Action | Romance | Fantasy\n"
+			+ "\nYour choice: ");
+			
+			String language = askText("\nEnter your preferred language from:\n"
+			+ "English | Korean | Japanese | French\n"
+			+ "Spanish | Hindi | Italian | Telugu\n"
+			+ "\nYour choice: ");
+	
+			int matched = matchingMovies(length, genre, language, 3);
+	
+			if (matched == 0) {
+				matched = matchingMovies(length, genre, language, 2);
+			}
+			
+			if (matched == 0) {
+				IO.println("\nSorry we couldn't find any movies for you. Please try again!");
+			} else if (matched == 1) {
+				IO.println("Showing 1 movie.");
+			} else if (matched > 1) {
+				IO.println("Showing " + matched + " movies.");
+			}
+			
+			String answer = IO.readln("\nSearch again? (y/n): ").trim();
+			playAgain = answer.equalsIgnoreCase("y");
+			IO.println("");
 		}
-
-		if (matched == 0) {
-			IO.println("\nSorry we couldn't find any movies for you. Please try again!");
-		} else if (matched == 1) {
-			IO.println("Showing " + matched + " movie.");
-		} else if (matched > 1) {
-			IO.println("Showing " + matched + " movies.");
-		}
-
+		IO.println("Enjoy your movie!");
 	}
-
 }
+
+

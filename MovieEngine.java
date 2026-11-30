@@ -9,7 +9,7 @@ public class MovieEngine {
 			String text  = IO.readln("Enter max movie length in minutes (81min to 187min): ").trim();
 			try {
 				int minutes = Integer.parseInt(text);
-				if (minutes > 0) {
+				if (minutes >= 81 && minutes <= 187) {
 					return minutes;
 				}
 			} catch (NumberFormatException e) {

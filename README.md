@@ -29,7 +29,7 @@ Many people spend way too much time trying to find a decent movie to watch inste
 Follow these steps to get the Movie Recommender engine running on your computer locally. 
 
 ```bash
-git clone (https://github.com/oliviamathew/CS193-Final-Project.git)
+git clone https://github.com/oliviamathew/CS193-Final-Project.git
 cd CS193-Final-Project
 javac MovieEngine.java
 ```
